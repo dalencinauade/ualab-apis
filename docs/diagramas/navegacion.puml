@@ -1,0 +1,28 @@
+@startuml
+' Diagrama de navegación — UALab
+skinparam backgroundColor transparent
+
+* UALab
+** Sitio público
+*** Inicio (/)
+**** Banner + buscador en vivo
+**** Destacados y novedades
+*** Catálogo (/catalogo)
+**** Filtros por categoría, precio y disponibilidad
+**** Ordenamiento
+*** Detalle de producto (/productos/:id)
+**** Galería, variantes y cotización
+*** Institucional (/nosotros)
+*** Contacto (/contacto)
+*** Login (/login)
+*** Olvidé clave (/olvide-clave)
+*** Restablecer clave (/restablecer-clave)
+** Panel de administración (/admin)
+*** Dashboard
+*** Productos (/admin/productos)
+*** Categorías (/admin/categorias)
+*** Descuentos (/admin/descuentos)
+*** Consultas y cotizaciones (/admin/consultas)
+*** Datos institucionales (/admin/tienda)
+*** Usuarios administradores (/admin/usuarios)
+@enduml

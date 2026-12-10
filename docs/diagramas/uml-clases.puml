@@ -1,0 +1,97 @@
+@startuml
+' UML de clases — capa de productos del backend (módulo representativo)
+skinparam classAttributeIconSize 0
+hide empty methods
+
+package "controllers" {
+  class ProductController {
+    +getPublicProducts(req, res)
+    +getProducts(req, res)
+    +getProduct(req, res)
+    +createProduct(req, res)
+    +updateProduct(req, res)
+    +deleteProduct(req, res)
+    +searchProducts(req, res)
+    +getFeaturedProducts(req, res)
+    +getNewProducts(req, res)
+    +uploadProductImages(req, res)
+  }
+}
+
+package "repositories" {
+  class ProductRepository {
+    +getAll()
+    +getPublic()
+    +getById(id)
+    +getFeatured()
+    +getNewUntil()
+    +create(data, options)
+    +update(id, data, options)
+    +remove(id)
+    +existsByDiscount(discountId)
+    +skuExists(sku)
+    +variantSkuExists(sku)
+  }
+  class DiscountRepository {
+    +getAll()
+    +getEnabled()
+    +getById(id)
+    +create(data)
+    +update(id, data)
+    +remove(id)
+  }
+  class CategoryRepository {
+    +getAll()
+    +getPublic()
+    +getByIds(ids)
+  }
+}
+
+package "services" {
+  class ProductQueryService {
+    +runSearch(req, res, options)
+  }
+  class ProductSearchService {
+    +upsertProduct(product)
+    +removeProduct(id)
+    +search(term)
+  }
+}
+
+package "models" {
+  class Product
+  class ProductVariant
+  class Discount
+  class Category
+}
+
+package "utils" {
+  class productValidation {
+    +normalizeImages(images)
+    +normalizeCategories(categories, repo)
+    +normalizeVariants(variants, repo)
+    +normalizeDiscountId(discountId, repo)
+  }
+  class serializers {
+    +serializeProduct(product)
+    +serializeDiscount(discount)
+    +serializeVariant(variant)
+  }
+}
+
+ProductController --> ProductRepository
+ProductController --> DiscountRepository
+ProductController --> CategoryRepository
+ProductController --> ProductQueryService
+ProductController --> ProductSearchService
+ProductController --> productValidation
+
+ProductRepository --> Product
+ProductRepository --> ProductVariant
+ProductRepository --> Discount
+DiscountRepository --> Discount
+CategoryRepository --> Category
+
+ProductRepository ..> serializers : usa
+DiscountRepository ..> serializers : usa
+@enduml

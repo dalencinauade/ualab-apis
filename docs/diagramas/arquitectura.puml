@@ -1,0 +1,40 @@
+@startuml
+' Arquitectura — UALab
+' Componentes y flujo de datos
+
+left to right direction
+
+actor "Visitante / Admin" as user
+
+rectangle "Frontend (React SPA)" as fe {
+  component "Páginas públicas" as pub
+  component "Panel de administración" as adm
+  component "Contextos (Auth, StoreInfo, Toast)" as ctx
+  component "api/client (fetch)" as client
+}
+
+rectangle "Backend (API REST Express)" as be {
+  component "Rutas (routes)" as routes
+  component "Controllers" as controllers
+  component "Repositories" as repos
+  component "Services (búsqueda)" as svc
+  component "Middlewares (auth, upload, rateLimit)" as mw
+  component "Models (Mongoose)" as models
+}
+
+database "MongoDB Atlas" as db
+cloud "SMTP (Nodemailer)" as smtp
+folder "Sistema de archivos (/uploads)" as fs
+
+user --> fe
+fe --> be : HTTP (JSON + cookies)
+be --> db : Mongoose
+be --> smtp : envío de emails
+be --> fs : subida de imágenes
+
+routes --> controllers
+controllers --> repos
+controllers --> svc
+controllers --> mw
+repos --> models
+@enduml

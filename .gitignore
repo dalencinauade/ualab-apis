@@ -1,0 +1,39 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Builds
+dist/
+dist-ssr/
+
+# URI temporal de la base MongoDB de tests
+backend/test/.mongo-uri
+
+# Archivos subidos en runtime
+backend/img/
+backend/uploads/
+img/
+uploads/
+
+# Cobertura y logs
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Backups
+*.bak
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sw?

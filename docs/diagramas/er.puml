@@ -1,0 +1,95 @@
+@startuml
+' Modelo de datos — UALab (MongoDB)
+' Cada clase representa una colección. Las asociaciones muestran las referencias entre documentos.
+skinparam classAttributeIconSize 0
+hide empty methods
+
+class "users" <<colección>> {
+  name : String
+  surname : String
+  phone : String
+  email : String <<unique>>
+  password : String (hash bcrypt)
+  createdAt : Date
+  updatedAt : Date
+}
+
+class "store_infos" <<singleton _id=1>> {
+  name : String
+  description : String
+  address : String
+  phone : String
+  email : String
+  whatsapp : String
+  logo : String
+  favicon : String
+  hours : String
+  social : Object
+}
+
+class "categories" <<colección>> {
+  name : String
+  description : String
+  image : String
+  slug : String <<unique>>
+  isEnabled : Boolean
+  sortOrder : Number
+  parentId : ObjectId <<ref>>
+}
+
+class "products" <<colección>> {
+  name : String
+  sku : String <<unique>>
+  images : String[]
+  shortDescription : String
+  longDescription : String
+  price : Number
+  stock : Number
+  isEnabled : Boolean
+  isFeatured : Boolean
+  newUntil : Date
+  categories : ObjectId[] <<ref>>
+  discountId : ObjectId <<ref>>
+}
+
+class "productvariants" <<colección>> {
+  productId : ObjectId <<ref>>
+  name : String
+  sku : String <<unique>>
+  price : Number
+  stock : Number
+}
+
+class "discounts" <<colección>> {
+  name : String
+  type : String <<percent|amount>>
+  value : Number
+  isEnabled : Boolean
+  validFrom : Date
+  validTo : Date
+}
+
+class "inquiries" <<colección>> {
+  name : String
+  email : String
+  phone : String
+  subject : String
+  message : String
+  source : String <<contact|product>>
+  productId : ObjectId <<ref>>
+  variantId : ObjectId <<ref>>
+  status : String <<pending|read|replied|closed>>
+  history : Object[]
+  notified : Boolean
+  readAt : Date
+  repliedAt : Date
+  closedAt : Date
+}
+
+products "0..*" --> "0..1" discounts : discountId
+products "0..*" --> "0..*" categories : categories[]
+productvariants "0..*" --> "1" products : productId
+inquiries "0..*" --> "0..1" products : productId
+inquiries "0..*" --> "0..1" productvariants : variantId
+categories "0..*" --> "0..1" categories : parentId
+@enduml
